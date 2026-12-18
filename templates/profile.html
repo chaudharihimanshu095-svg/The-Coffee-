@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | The Coffee House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="{{ url_for('home') }}" class="brand">
+                <i class="fa-solid fa-mug-hot"></i>
+                <span>The Coffee <em>House</em></span>
+            </a>
+            <div class="topbar-actions">
+                <a href="{{ url_for('home') }}#menu" class="btn btn-outline">Order Menu</a>
+                <a href="{{ url_for('logout_page') }}" class="btn btn-dark">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-grid">
+        <section class="card profile-card">
+            <div class="card-head">
+                <div class="avatar" id="profileAvatar">U</div>
+                <div>
+                    <h1 id="profileHeading">My Profile</h1>
+                    <p id="profileEmail" class="muted"></p>
+                </div>
+            </div>
+
+            <form id="profileForm">
+                <label for="profName">Full Name</label>
+                <input type="text" id="profName" required>
+
+                <label for="profPhone">Mobile Number</label>
+                <input type="tel" id="profPhone" inputmode="numeric" placeholder="10-digit mobile number">
+
+                <label for="profAddress">Default Delivery Address</label>
+                <textarea id="profAddress" rows="3" placeholder="House no, street, area, landmark"></textarea>
+
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                <p id="profileMsg" class="status-msg"></p>
+            </form>
+        </section>
+
+        <div class="history-col">
+            <section class="card">
+                <div class="section-head">
+                    <h2><i class="fa-solid fa-bag-shopping"></i> My Orders</h2>
+                    <a href="{{ url_for('home') }}#menu" class="link">Place new order &rarr;</a>
+                </div>
+                <div id="ordersList" class="list-wrap">
+                    <p class="muted">Loading orders...</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-head">
+                    <h2><i class="fa-regular fa-calendar-check"></i> My Table Reservations</h2>
+                    <a href="{{ url_for('home') }}#reservation" class="link">Book a table &rarr;</a>
+                </div>
+                <div id="reservationsList" class="list-wrap">
+                    <p class="muted">Loading reservations...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+</html>

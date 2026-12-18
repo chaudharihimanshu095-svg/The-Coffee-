@@ -1,0 +1,193 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5eee5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    display: flex;
+    width: 90%;
+    max-width: 1050px;
+    min-height: 620px;
+    background: #fffaf3;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(50, 30, 15, 0.2);
+}
+
+.login-left {
+    width: 50%;
+    background:
+    linear-gradient(rgba(25,15,8,.5),rgba(25,15,8,.6)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31")
+    center/cover;
+    display: flex;
+    align-items: end;
+    padding: 45px;
+}
+
+.overlay {
+    color: white;
+}
+
+.overlay h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.overlay p {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.login-right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-box h2 {
+    color: #432818;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #88786a;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+form label {
+    display: block;
+    color: #432818;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d8c5b2;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+}
+
+form input:focus {
+    border-color: #8b5e3c;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px !important;
+}
+
+.password-box button {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    border: none;
+    background: none;
+    color: #8b5e3c;
+    cursor: pointer;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.options a, .signup a {
+    color: #8b5e3c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: #432818;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    background: #8b5e3c;
+}
+
+#message {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.divider {
+    text-align: center;
+    color: #9b8b7d;
+    margin: 25px 0;
+}
+
+.signup {
+    text-align: center;
+    font-size: 14px;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    color: #432818;
+    text-decoration: none;
+}
+
+@media(max-width: 768px) {
+    .login-container {
+        width: 95%;
+        min-height: auto;
+    }
+
+    .login-left {
+        display: none;
+    }
+
+    .login-right {
+        width: 100%;
+        padding: 35px 22px;
+    }
+}

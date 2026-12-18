@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Coffee House | Your Perfect Coffee, Your Perfect Moment</title>
+  <meta name="description" content="The Coffee House - a premium cafe serving specialty coffee, pizza, burgers, sandwiches and desserts. Order online, reserve a table, enjoy the moment." />
+  <!-- CSS File -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+  <!-- Google Fonts: Playfair Display (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="The Coffee House home">
+        <i class="fa-solid fa-mug-hot"></i>
+        <span>The Coffee <em>House</em></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reservation" class="nav-link">Reserve</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="auth-links" id="authLinks">
+          <a href="{{ url_for('login_page') }}" class="auth-link">Login</a>
+          <a href="{{ url_for('signup_page') }}" class="auth-link primary">Sign Up</a>
+        </div>
+        <button class="cart-btn" id="openCart" aria-label="Open cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow reveal">Specialty Coffee &bull; Artisan Kitchen</span>
+        <h1 class="reveal">Your Perfect Coffee, <br /><em>Your Perfect Moment.</em></h1>
+        <p class="reveal">Freshly roasted beans, handcrafted brews and a warm corner to call your own. Welcome to The Coffee House.</p>
+        <div class="hero-buttons reveal">
+          <a href="#menu" class="btn btn-primary">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#menu" class="btn btn-outline" id="heroOrder">Order Now</a>
+        </div>
+        <ul class="hero-stats reveal">
+          <li><strong>12+</strong><span>Years of Craft</span></li>
+          <li><strong>40+</strong><span>Signature Items</span></li>
+          <li><strong>4.9<i class="fa-solid fa-star"></i></strong><span>Guest Rating</span></li>
+        </ul>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-images reveal">
+          <img class="img-main" data-src="photo-1442512595331-e89e73853f31" alt="Warm interior of The Coffee House" loading="lazy" />
+          <img class="img-small" data-src="photo-1485808191679-5f86510681a2" alt="Barista pouring latte art" loading="lazy" />
+          <div class="badge-circle"><strong>Since</strong><span>2013</span></div>
+        </div>
+        <div class="about-text reveal">
+          <span class="eyebrow dark">About Us</span>
+          <h2 class="section-title">A story brewed with <em>passion</em></h2>
+          <p>The Coffee House began as a tiny counter with one espresso machine and a big dream: to make every cup feel like a small celebration. Today, we are a destination cafe where friends meet, ideas brew and quiet mornings turn into the best part of the day.</p>
+          <p>We source single-origin beans from small estates, roast them in small batches and pair them with a kitchen that bakes, grills and plates everything fresh. From the first aroma to the last sip, every detail is considered.</p>
+          <ul class="about-features">
+            <li><i class="fa-solid fa-seedling"></i><div><h4>Ethically Sourced</h4><p>Direct from partner farms.</p></div></li>
+            <li><i class="fa-solid fa-fire-burner"></i><div><h4>Small-Batch Roasted</h4><p>Fresh every single week.</p></div></li>
+            <li><i class="fa-solid fa-couch"></i><div><h4>Cozy Ambience</h4><p>Work, chat or unwind.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU ================= -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow dark">Our Menu</span>
+          <h2 class="section-title">Crafted for every <em>craving</em></h2>
+          <p>Browse our signature coffees, comfort food and desserts. Add your favourites to the cart and order in seconds.</p>
+        </div>
+
+        <!-- Search + category filters -->
+        <div class="menu-tools reveal">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="menuSearch" placeholder="Search coffee, pizza, cake..." aria-label="Search menu" />
+          </div>
+          <div class="filters" id="menuFilters" role="tablist" aria-label="Menu categories"></div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+        <p class="empty-msg" id="menuEmpty" hidden>No items match your search. Try another keyword.</p>
+      </div>
+    </section>
+
+    <!-- ================= SPECIAL OFFERS ================= -->
+    <section class="section offers" id="offers">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Special Offers</span>
+          <h2 class="section-title light">Delicious deals, <em>every day</em></h2>
+        </div>
+
+        <!-- Discount banner -->
+        <div class="discount-banner reveal">
+          <div>
+            <h3>Get <span>20% OFF</span> on your first order</h3>
+            <p>Use coupon code at checkout. Tap the code to copy it.</p>
+          </div>
+          <div class="coupon-list">
+            <button class="coupon" data-code="WELCOME20" title="Copy code">WELCOME20 <small>20% off (max ₹150)</small></button>
+            <button class="coupon" data-code="COFFEE10" title="Copy code">COFFEE10 <small>10% off any order</small></button>
+            <button class="coupon" data-code="FLAT50" title="Copy code">FLAT50 <small>₹50 off above ₹400</small></button>
+          </div>
+        </div>
+
+        <h3 class="sub-title reveal">Daily Offers</h3>
+        <div class="daily-grid" id="dailyGrid"></div>
+
+        <h3 class="sub-title reveal">Combo Offers</h3>
+        <div class="combo-grid" id="comboGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow dark">Gallery</span>
+          <h2 class="section-title">Moments from <em>our house</em></h2>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= TABLE RESERVATION ================= -->
+    <section class="section reservation" id="reservation">
+      <div class="container reservation-grid">
+        <div class="reservation-info reveal">
+          <span class="eyebrow">Reservation</span>
+          <h2 class="section-title light">Reserve your <em>table</em></h2>
+          <p>Planning a date, a birthday or a catch-up? Book a table in under a minute and we will have it ready, with a fresh pot of coffee waiting.</p>
+          <ul>
+            <li><i class="fa-regular fa-clock"></i> Open daily 8:00 AM &ndash; 11:00 PM</li>
+            <li><i class="fa-solid fa-users"></i> Tables for 1 to 12 guests</li>
+            <li><i class="fa-solid fa-cake-candles"></i> Birthday setups on request</li>
+          </ul>
+        </div>
+
+        <form class="reservation-form reveal" id="reservationForm" novalidate>
+          <div class="field">
+            <label for="resName">Full Name</label>
+            <input type="text" id="resName" placeholder="Your name" autocomplete="name" />
+            <small class="error" id="resNameErr"></small>
+          </div>
+          <div class="field">
+            <label for="resPhone">Mobile Number</label>
+            <input type="tel" id="resPhone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" />
+            <small class="error" id="resPhoneErr"></small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="resDate">Date</label>
+              <input type="date" id="resDate" />
+              <small class="error" id="resDateErr"></small>
+            </div>
+            <div class="field">
+              <label for="resTime">Time</label>
+              <select id="resTime"></select>
+              <small class="error" id="resTimeErr"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="resGuests">Number of Guests</label>
+            <select id="resGuests"></select>
+            <small class="error" id="resGuestsErr"></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Confirm Reservation</button>
+          <div class="confirmation" id="resConfirmation" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow dark">Customer Reviews</span>
+          <h2 class="section-title">Loved by our <em>guests</em></h2>
+          <div class="rating-summary" id="ratingSummary"></div>
+        </div>
+
+        <div class="review-grid" id="reviewGrid"></div>
+
+        <form class="review-form reveal" id="reviewForm" novalidate>
+          <h3>Share your experience</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="revName">Your Name</label>
+              <input type="text" id="revName" placeholder="Your name" />
+              <small class="error" id="revNameErr"></small>
+            </div>
+            <div class="field">
+              <label>Your Rating</label>
+              <div class="star-input" id="starInput" role="radiogroup" aria-label="Rating">
+                <button type="button" data-v="1" aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-v="2" aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-v="3" aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-v="4" aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+                <button type="button" data-v="5" aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+              </div>
+              <small class="error" id="revStarErr"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="revText">Your Review</label>
+            <textarea id="revText" rows="4" placeholder="Tell us what you loved..."></textarea>
+            <small class="error" id="revTextErr"></small>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact Us</span>
+          <h2 class="section-title light">Come say <em>hello</em></h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <div class="contact-card"><i class="fa-solid fa-location-dot"></i><div><h4>Address</h4><p>12 Brew Street, Civil Lines,<br />New Delhi, 110054</p></div></div>
+            <div class="contact-card"><i class="fa-solid fa-phone"></i><div><h4>Phone</h4><p><a href="tel:+919876543210">+91 98765 43210</a></p></div></div>
+            <div class="contact-card"><i class="fa-solid fa-envelope"></i><div><h4>Email</h4><p><a href="mailto:hello@thecoffeehouse.com">hello@thecoffeehouse.com</a></p></div></div>
+            <a class="btn btn-whatsapp" id="contactWhatsapp" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+          </div>
+          <div class="map-wrap reveal">
+            <iframe title="The Coffee House location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Civil+Lines+New+Delhi&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo"><i class="fa-solid fa-mug-hot"></i><span>The Coffee <em>House</em></span></a>
+        <p class="footer-about">Specialty coffee, honest food and a table with your name on it.</p>
+        <div class="socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#offers">Special Offers</a></li>
+          <li><a href="#reservation">Reservation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <ul class="hours">
+          <li><span>Mon &ndash; Fri</span><span>8:00 AM &ndash; 11:00 PM</span></li>
+          <li><span>Saturday</span><span>8:00 AM &ndash; 12:00 AM</span></li>
+          <li><span>Sunday</span><span>9:00 AM &ndash; 11:00 PM</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>We Accept</h4>
+        <ul class="pay-icons">
+          <li><i class="fa-solid fa-money-bill-wave"></i> Cash</li>
+          <li><i class="fa-solid fa-mobile-screen"></i> UPI / Online</li>
+          <li><i class="fa-regular fa-credit-card"></i> Cards</li>
+          <li><i class="fa-solid fa-motorcycle"></i> Home Delivery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> The Coffee House. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER (cart + checkout) ================= -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 id="drawerTitle">Your Cart</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Step 1: cart items -->
+    <div class="drawer-pane" id="cartPane">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Coupon code" aria-label="Coupon code" />
+          <button class="btn btn-small" id="applyCoupon" type="button">Apply</button>
+        </div>
+        <small class="coupon-msg" id="couponMsg"></small>
+        <div class="totals" id="cartTotals"></div>
+        <button class="btn btn-primary btn-block" id="goCheckout" type="button">Proceed to Checkout</button>
+        <button class="link-btn" id="clearCart" type="button">Clear cart</button>
+      </div>
+    </div>
+
+    <!-- Step 2: checkout -->
+    <form class="drawer-pane checkout" id="checkoutPane" novalidate hidden>
+      <button type="button" class="link-btn back" id="backToCart"><i class="fa-solid fa-arrow-left"></i> Back to cart</button>
+
+      <div class="field">
+        <label for="coName">Your Name</label>
+        <input type="text" id="coName" placeholder="Full name" autocomplete="name" />
+        <small class="error" id="coNameErr"></small>
+      </div>
+      <div class="field">
+        <label for="coPhone">Mobile Number</label>
+        <input type="tel" id="coPhone" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" />
+        <small class="error" id="coPhoneErr"></small>
+      </div>
+
+      <fieldset class="choice-group">
+        <legend>Order Type</legend>
+        <label class="choice"><input type="radio" name="orderType" value="Home Delivery" checked /><span><i class="fa-solid fa-motorcycle"></i> Home Delivery</span></label>
+        <label class="choice"><input type="radio" name="orderType" value="Takeaway" /><span><i class="fa-solid fa-bag-shopping"></i> Takeaway</span></label>
+        <label class="choice"><input type="radio" name="orderType" value="Dine-in" /><span><i class="fa-solid fa-utensils"></i> Dine-in</span></label>
+      </fieldset>
+
+      <div class="field" id="addressField">
+        <label for="coAddress">Delivery Address</label>
+        <textarea id="coAddress" rows="3" placeholder="House no, street, area, landmark"></textarea>
+        <small class="error" id="coAddressErr"></small>
+        <p class="hint"><i class="fa-solid fa-circle-info"></i> Delivery by our own riders in 30&ndash;40 mins. Free above ₹500, else ₹40. Also available on
+          <a href="https://www.swiggy.com" target="_blank" rel="noopener">Swiggy</a> &amp;
+          <a href="https://www.zomato.com" target="_blank" rel="noopener">Zomato</a>.</p>
+      </div>
+      <div class="field" id="tableField" hidden>
+        <label for="coTable">Table / Notes (optional)</label>
+        <input type="text" id="coTable" placeholder="e.g. Table 5 or 'Pickup at 6 PM'" />
+      </div>
+
+      <fieldset class="choice-group">
+        <legend>Payment Method</legend>
+        <label class="choice"><input type="radio" name="payment" value="Cash" checked /><span><i class="fa-solid fa-money-bill-wave"></i> Cash <small>on delivery / at counter</small></span></label>
+        <label class="choice"><input type="radio" name="payment" value="Online (UPI)" /><span><i class="fa-solid fa-mobile-screen"></i> Online <small>UPI, GPay, PhonePe, Paytm</small></span></label>
+        <label class="choice"><input type="radio" name="payment" value="Online (Card)" /><span><i class="fa-regular fa-credit-card"></i> Card <small>pay via link / on delivery</small></span></label>
+      </fieldset>
+
+      <div class="upi-box" id="upiBox" hidden>
+        <p>Pay <strong id="upiAmount"></strong> to UPI ID</p>
+        <div class="upi-id"><code id="upiId"></code><button type="button" class="btn btn-small" id="copyUpi">Copy</button></div>
+        <a class="btn btn-outline-dark btn-block" id="upiPayLink" href="#">Open UPI App</a>
+        <small>After paying, place the order and share the payment screenshot on WhatsApp.</small>
+      </div>
+
+      <div class="totals" id="checkoutTotals"></div>
+      <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn"><i class="fa-solid fa-check"></i> Place Order</button>
+    </form>
+
+    <!-- Step 3: success -->
+    <div class="drawer-pane success" id="successPane" hidden>
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Order confirmed!</h3>
+      <div class="success-code" id="successOrderCode"></div>
+      <p id="successMsg"></p>
+      <div class="success-actions">
+        <a class="btn btn-whatsapp btn-block" id="successWhatsapp" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send Details on WhatsApp</a>
+        <button class="btn btn-primary btn-block" id="successClose" type="button">Continue Browsing</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Gallery lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="icon-btn lb-close" id="lbClose" aria-label="Close image"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lbImg" alt="" />
+  </div>
+
+  <!-- Floating buttons + toast -->
+  <a class="float-whatsapp" id="floatWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>
