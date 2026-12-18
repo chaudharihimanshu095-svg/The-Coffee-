@@ -1,7 +1,4 @@
-Flask==3.1.3
-Flask-Bcrypt==1.0.1
-mysql-connector-python==26.10.0
-<<<<<<< HEAD
+Flask
+Flask-Bcrypt
+mysql-connector-python
 gunicorn
-=======
->>>>>>> 7539ac6357aa0dd3bec13d9bfdc241c9262bb3e6
